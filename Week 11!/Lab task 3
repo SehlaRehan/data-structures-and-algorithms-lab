@@ -1,0 +1,121 @@
+
+#include <iostream>
+using namespace std;
+
+int graph[10][10];
+int vertices;
+
+// Add edge between two vertices
+void addEdge(int u, int v)
+{
+    if (u >= 0 && u < vertices &&
+        v >= 0 && v < vertices)
+    {
+        graph[u][v] = 1;
+        graph[v][u] = 1;
+
+        cout << "Edge added successfully!" << endl;
+    }
+    else
+    {
+        cout << "Invalid vertices!" << endl;
+    }
+}
+
+// Display adjacency matrix
+void displayGraph()
+{
+    cout << "\nAdjacency Matrix:" << endl;
+
+    for (int i = 0; i < vertices; i++)
+    {
+        for (int j = 0; j < vertices; j++)
+        {
+            cout << graph[i][j] << " ";
+        }
+
+        cout << endl;
+    }
+}
+
+// Display adjacent vertices
+void displayAdjacent(int vertex)
+{
+    if (vertex < 0 || vertex >= vertices)
+    {
+        cout << "Invalid vertex!" << endl;
+        return;
+    }
+
+    cout << "Adjacent vertices of " << vertex << ": ";
+
+    for (int i = 0; i < vertices; i++)
+    {
+        if (graph[vertex][i] == 1)
+        {
+            cout << i << " ";
+        }
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    int choice, u, v;
+
+    cout << "Enter number of vertices: ";
+    cin >> vertices;
+
+    // Initialize adjacency matrix
+    for (int i = 0; i < vertices; i++)
+    {
+        for (int j = 0; j < vertices; j++)
+        {
+            graph[i][j] = 0;
+        }
+    }
+
+    do
+    {
+        cout << "\n===== GRAPH MENU =====" << endl;
+        cout << "1. Add Edge" << endl;
+        cout << "2. Display Graph" << endl;
+        cout << "3. Display Adjacent Vertices" << endl;
+        cout << "4. Exit" << endl;
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                cout << "Enter two vertices: ";
+                cin >> u >> v;
+
+                addEdge(u, v);
+                break;
+
+            case 2:
+                displayGraph();
+                break;
+
+            case 3:
+                cout << "Enter vertex: ";
+                cin >> u;
+
+                displayAdjacent(u);
+                break;
+
+            case 4:
+                cout << "Exiting program..." << endl;
+                break;
+
+            default:
+                cout << "Invalid choice!" << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
