@@ -1,0 +1,84 @@
+#include <iostream>
+using namespace std;
+
+#define V 7
+#define INF 9999
+
+int main()
+{
+    char vertices[V] = {'A','B','C','D','E','F','G'};
+
+    int graph[V][V] = {
+        {0, 5, 0, 0, 0, 0, 0},
+        {5, 0, 4, 0, 0, 2, 0},
+        {0, 4, 0, 0, 5, 0, 0},
+        {0, 0, 0, 0, 0, 3, 4},
+        {0, 0, 5, 0, 0, 0, 0},
+        {0, 2, 0, 3, 0, 0, 4},
+        {0, 0, 0, 4, 0, 4, 0}
+    };
+
+    int key[V];
+    bool mst[V];
+    int parent[V];
+
+    for(int i = 0; i < V; i++)
+    {
+        key[i] = INF;
+        mst[i] = false;
+        parent[i] = -1;
+    }
+
+    key[0] = 0;
+
+    for(int count = 0; count < V - 1; count++)
+    {
+        int min = INF;
+        int u = -1;
+
+        for(int i = 0; i < V; i++)
+        {
+            if(!mst[i] && key[i] < min)
+            {
+                min = key[i];
+                u = i;
+            }
+        }
+
+        if(u == -1)
+            break;
+
+        mst[u] = true;
+
+        for(int v = 0; v < V; v++)
+        {
+            if(graph[u][v] != 0 &&
+               !mst[v] &&
+               graph[u][v] < key[v])
+            {
+                parent[v] = u;
+                key[v] = graph[u][v];
+            }
+        }
+    }
+
+    int totalCost = 0;
+
+    cout << "Minimum Spanning Tree:\n";
+
+    for(int i = 1; i < V; i++)
+    {
+        if(parent[i] != -1)
+        {
+            cout << vertices[parent[i]] << " - "
+                 << vertices[i] << " : "
+                 << graph[i][parent[i]] << endl;
+
+            totalCost += graph[i][parent[i]];
+        }
+    }
+
+    cout << "\nTotal MST Cost = " << totalCost;
+
+    return 0;
+}
