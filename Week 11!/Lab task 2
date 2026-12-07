@@ -1,0 +1,110 @@
+
+#include <iostream>
+using namespace std;
+
+int graph[10][10];
+bool visited[10];
+int queue[10];
+
+int front = -1;
+int rear = -1;
+int vertices;
+
+// Insert element into queue
+void enqueue(int value)
+{
+    if (rear == 9)
+    {
+        return;
+    }
+
+    if (front == -1)
+    {
+        front = 0;
+    }
+
+    rear++;
+    queue[rear] = value;
+}
+
+// Remove element from queue
+int dequeue()
+{
+    int value = queue[front];
+
+    if (front == rear)
+    {
+        front = -1;
+        rear = -1;
+    }
+    else
+    {
+        front++;
+    }
+
+    return value;
+}
+
+// BFS function
+void BFS(int start)
+{
+    visited[start] = true;
+    enqueue(start);
+
+    while (front != -1)
+    {
+        int vertex = dequeue();
+
+        cout << vertex << " ";
+
+        for (int i = 0; i < vertices; i++)
+        {
+            if (graph[vertex][i] == 1 && visited[i] == false)
+            {
+                visited[i] = true;
+                enqueue(i);
+            }
+        }
+    }
+}
+
+int main()
+{
+    int edges, u, v, start;
+
+    cout << "Enter number of vertices: ";
+    cin >> vertices;
+
+    cout << "Enter number of edges: ";
+    cin >> edges;
+
+    // Initialize graph
+    for (int i = 0; i < vertices; i++)
+    {
+        visited[i] = false;
+
+        for (int j = 0; j < vertices; j++)
+        {
+            graph[i][j] = 0;
+        }
+    }
+
+    // Input edges
+    cout << "Enter edges (u v):" << endl;
+
+    for (int i = 0; i < edges; i++)
+    {
+        cin >> u >> v;
+
+        graph[u][v] = 1;
+        graph[v][u] = 1;
+    }
+
+    cout << "Enter starting vertex: ";
+    cin >> start;
+
+    cout << "BFS Traversal: ";
+    BFS(start);
+
+    return 0;
+}
